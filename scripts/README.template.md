@@ -34,6 +34,7 @@ Korean leagues are rarely covered by public forecasting datasets; this one has s
 
 - Live page with charts: https://www.scorebase.kr/en/benchmark
 - Methodology: https://www.scorebase.kr/en/benchmark/method
+- Kaggle: https://www.kaggle.com/datasets/scorebase/scorebase-llm-forecasting-benchmark
 - Refreshed weekly from the same source the page uses, so the numbers here and on the page match.
 
 ## Models
