@@ -1,0 +1,458 @@
+{
+  "name": "Scorebase LLM Forecasting Benchmark",
+  "url": "https://www.scorebase.kr/en/benchmark",
+  "license": "CC BY 4.0",
+  "attribution": "Scorebase LLM Forecasting Benchmark — https://www.scorebase.kr/en/benchmark",
+  "notes": {
+    "inclusion": "Scored forecasts only. Every row was written before its event started.",
+    "exclusion": "Predictions created after kick-off are excluded (56 rows seeded on 2026-06-27, the first day of operation).",
+    "brier": "Scored on the confidence attached to the chosen pick: (1-p)^2 if correct, p^2 if not. One-versus-rest, not a three-way multiclass Brier.",
+    "binning": "Calibration buckets are five percentage points wide, spanning 30% to 100% stated confidence (Postgres width_bucket(prob, 0.30, 1.00, 14)). Buckets with fewer than 40 forecasts are omitted from the published curve but are present in this file.",
+    "caveat": "Accuracy differences between models are not statistically distinguishable on this sample. Do not rank models by hit rate.",
+    "layout": "predictions is column-oriented: predictions.columns names the fields, each entry of predictions.rows is one forecast in that order. Probabilities are rounded to 4 decimals. The CSV has the same rows and columns."
+  },
+  "aggregates": {
+    "scored": 60046,
+    "matches": 3850,
+    "models": 10,
+    "from": "2026-06-27",
+    "to": "2026-12-09",
+    "excluded": 44,
+    "calibration": [
+      {
+        "claimed": 0.3397826086956521,
+        "actual": 0.1956521739130435,
+        "n": 46,
+        "ci": 0.11464138932613352
+      },
+      {
+        "claimed": 0.3753333333333331,
+        "actual": 0.3333333333333333,
+        "n": 75,
+        "ci": 0.1066888865745562
+      },
+      {
+        "claimed": 0.4209119496855356,
+        "actual": 0.42452830188679247,
+        "n": 318,
+        "ci": 0.05432601140791265
+      },
+      {
+        "claimed": 0.4634177215189876,
+        "actual": 0.43670886075949367,
+        "n": 158,
+        "ci": 0.07733747517402498
+      },
+      {
+        "claimed": 0.5281194029850592,
+        "actual": 0.4388059701492537,
+        "n": 2345,
+        "ci": 0.02008525883610683
+      },
+      {
+        "claimed": 0.5692800231783212,
+        "actual": 0.5022454005504853,
+        "n": 6903,
+        "ci": 0.011795130756606934
+      },
+      {
+        "claimed": 0.6201073345259114,
+        "actual": 0.5617173524150268,
+        "n": 3354,
+        "ci": 0.016792316088631815
+      },
+      {
+        "claimed": 0.6658803088803298,
+        "actual": 0.5976833976833977,
+        "n": 2590,
+        "ci": 0.018885381523368844
+      },
+      {
+        "claimed": 0.7206435911303611,
+        "actual": 0.6387236343969713,
+        "n": 1849,
+        "ci": 0.02189595463750169
+      },
+      {
+        "claimed": 0.7572779922779871,
+        "actual": 0.6525096525096525,
+        "n": 1036,
+        "ci": 0.028996196660334806
+      },
+      {
+        "claimed": 0.8205999999999996,
+        "actual": 0.85,
+        "n": 100,
+        "ci": 0.06998599859971993
+      },
+      {
+        "claimed": 0.8523489932885885,
+        "actual": 0.7315436241610739,
+        "n": 149,
+        "ci": 0.07115737415053766
+      }
+    ],
+    "calibrationTotal": 18938,
+    "calibrationHidden": 15,
+    "perModel": [
+      {
+        "model": "scorebase",
+        "n": 3850,
+        "hit": 2158,
+        "accuracy": 0.5605194805194805,
+        "ci": 0.01567800781591471,
+        "brier": 0.2407300430802551,
+        "ece": 0.029341194958438812
+      },
+      {
+        "model": "gpt-5.6",
+        "n": 3333,
+        "hit": 1809,
+        "accuracy": 0.5427542754275427,
+        "ci": 0.01691277486565479,
+        "brier": 0.2451203120312005,
+        "ece": 0.07287728772877339
+      },
+      {
+        "model": "gemini",
+        "n": 3213,
+        "hit": 1729,
+        "accuracy": 0.5381263616557734,
+        "ci": 0.01723869675733527,
+        "brier": 0.24833087457205136,
+        "ece": 0.07471210706505477
+      },
+      {
+        "model": "kimi-k3",
+        "n": 3164,
+        "hit": 1717,
+        "accuracy": 0.5426675094816688,
+        "ci": 0.0173588428804323,
+        "brier": 0.2419592288242722,
+        "ece": 0.049134007585335315
+      },
+      {
+        "model": "grok",
+        "n": 2584,
+        "hit": 1366,
+        "accuracy": 0.5286377708978328,
+        "ci": 0.019247144249840566,
+        "brier": 0.24620394736841966,
+        "ece": 0.052492260061918906
+      },
+      {
+        "model": "claude",
+        "n": 2584,
+        "hit": 1387,
+        "accuracy": 0.5367647058823529,
+        "ci": 0.019226605400964845,
+        "brier": 0.2522751547987643,
+        "ece": 0.09273993808049642
+      },
+      {
+        "model": "qwen2.5-32b",
+        "n": 2138,
+        "hit": 1151,
+        "accuracy": 0.538353601496726,
+        "ci": 0.021132007599548048,
+        "brier": 0.2657049111318991,
+        "ece": 0.15149204864359483
+      },
+      {
+        "model": "claude-fable-5.1",
+        "n": 840,
+        "hit": 473,
+        "accuracy": 0.5630952380952381,
+        "ci": 0.03354291060495276,
+        "brier": 0.2345932142857138,
+        "ece": 0.032392857142857355
+      },
+      {
+        "model": "grok-4.7",
+        "n": 689,
+        "hit": 380,
+        "accuracy": 0.5515239477503628,
+        "ci": 0.03713626964477241,
+        "brier": 0.24115384615384627,
+        "ece": 0.06281567489114626
+      },
+      {
+        "model": "gpt-5.5",
+        "n": 393,
+        "hit": 217,
+        "accuracy": 0.5521628498727735,
+        "ci": 0.04916470601767278,
+        "brier": 0.24918167938931338,
+        "ece": 0.051246819338422185
+      }
+    ],
+    "sportSplit": [
+      {
+        "model": "scorebase",
+        "baseballN": 1859,
+        "baseballAcc": 0.5535233996772458,
+        "otherN": 1991,
+        "otherAcc": 0.5670517327975891
+      },
+      {
+        "model": "gpt-5.6",
+        "baseballN": 1485,
+        "baseballAcc": 0.5575757575757576,
+        "otherN": 1848,
+        "otherAcc": 0.5308441558441559
+      },
+      {
+        "model": "gemini",
+        "baseballN": 1528,
+        "baseballAcc": 0.5497382198952879,
+        "otherN": 1685,
+        "otherAcc": 0.5275964391691395
+      },
+      {
+        "model": "kimi-k3",
+        "baseballN": 1375,
+        "baseballAcc": 0.5505454545454546,
+        "otherN": 1789,
+        "otherAcc": 0.5366126327557295
+      },
+      {
+        "model": "grok",
+        "baseballN": 1508,
+        "baseballAcc": 0.5477453580901857,
+        "otherN": 1076,
+        "otherAcc": 0.5018587360594795
+      },
+      {
+        "model": "claude",
+        "baseballN": 1508,
+        "baseballAcc": 0.5550397877984085,
+        "otherN": 1076,
+        "otherAcc": 0.5111524163568774
+      },
+      {
+        "model": "qwen2.5-32b",
+        "baseballN": 999,
+        "baseballAcc": 0.5605605605605606,
+        "otherN": 1139,
+        "otherAcc": 0.5188762071992976
+      },
+      {
+        "model": "claude-fable-5.1",
+        "baseballN": 28,
+        "baseballAcc": 0.6428571428571429,
+        "otherN": 812,
+        "otherAcc": 0.5603448275862069
+      },
+      {
+        "model": "grok-4.7",
+        "baseballN": 24,
+        "baseballAcc": 0.5833333333333334,
+        "otherN": 665,
+        "otherAcc": 0.5503759398496241
+      },
+      {
+        "model": "gpt-5.5",
+        "baseballN": 357,
+        "baseballAcc": 0.5434173669467787,
+        "otherN": 36,
+        "otherAcc": 0.6388888888888888
+      }
+    ],
+    "leagues": [
+      {
+        "league": "MLB",
+        "n": 18000
+      },
+      {
+        "league": "NPB",
+        "n": 7025
+      },
+      {
+        "league": "KBO",
+        "n": 6292
+      },
+      {
+        "league": "NHL",
+        "n": 6004
+      },
+      {
+        "league": "MLS",
+        "n": 4276
+      },
+      {
+        "league": "NBA",
+        "n": 2329
+      },
+      {
+        "league": "LALIGA",
+        "n": 2043
+      },
+      {
+        "league": "SERIE_A",
+        "n": 2034
+      },
+      {
+        "league": "UEFA_NL",
+        "n": 1793
+      },
+      {
+        "league": "EPL",
+        "n": 1428
+      },
+      {
+        "league": "KBL",
+        "n": 1341
+      },
+      {
+        "league": "LIGUE_1",
+        "n": 1223
+      },
+      {
+        "league": "BUNDESLIGA",
+        "n": 967
+      },
+      {
+        "league": "UCL",
+        "n": 858
+      },
+      {
+        "league": "K_LEAGUE_2",
+        "n": 803
+      },
+      {
+        "league": "K_LEAGUE_1",
+        "n": 729
+      },
+      {
+        "league": "LOL",
+        "n": 617
+      },
+      {
+        "league": "UECL",
+        "n": 525
+      },
+      {
+        "league": "UEL",
+        "n": 362
+      },
+      {
+        "league": "LEC",
+        "n": 349
+      },
+      {
+        "league": "VNL",
+        "n": 272
+      },
+      {
+        "league": "V_LEAGUE",
+        "n": 191
+      },
+      {
+        "league": "V_LEAGUE_W",
+        "n": 157
+      },
+      {
+        "league": "VNL_W",
+        "n": 115
+      },
+      {
+        "league": "WORLD_CUP",
+        "n": 106
+      },
+      {
+        "league": "KOVO_CUP_W",
+        "n": 84
+      },
+      {
+        "league": "WORLDS",
+        "n": 66
+      },
+      {
+        "league": "KOVO_CUP",
+        "n": 52
+      },
+      {
+        "league": "EGL_W",
+        "n": 5
+      }
+    ],
+    "compliance": [
+      {
+        "model": "scorebase",
+        "n": 3850,
+        "over70": 213,
+        "exactlyHalf": 3,
+        "avgProb": 0.5404366926840171
+      },
+      {
+        "model": "gpt-5.6",
+        "n": 3333,
+        "over70": 449,
+        "exactlyHalf": 38,
+        "avgProb": 0.6144734473447307
+      },
+      {
+        "model": "gemini",
+        "n": 3213,
+        "over70": 224,
+        "exactlyHalf": 11,
+        "avgProb": 0.6092468098350353
+      },
+      {
+        "model": "kimi-k3",
+        "n": 3164,
+        "over70": 195,
+        "exactlyHalf": 21,
+        "avgProb": 0.583249051833108
+      },
+      {
+        "model": "grok",
+        "n": 2584,
+        "over70": 205,
+        "exactlyHalf": 22,
+        "avgProb": 0.5780650154798634
+      },
+      {
+        "model": "claude",
+        "n": 2584,
+        "over70": 413,
+        "exactlyHalf": 4,
+        "avgProb": 0.6293343653250664
+      },
+      {
+        "model": "qwen2.5-32b",
+        "n": 2138,
+        "over70": 1288,
+        "exactlyHalf": 2,
+        "avgProb": 0.6881431244153428
+      },
+      {
+        "model": "claude-fable-5.1",
+        "n": 840,
+        "over70": 80,
+        "exactlyHalf": 17,
+        "avgProb": 0.5694166666666678
+      },
+      {
+        "model": "grok-4.7",
+        "n": 689,
+        "over70": 108,
+        "exactlyHalf": 1,
+        "avgProb": 0.607982583454283
+      },
+      {
+        "model": "gpt-5.5",
+        "n": 393,
+        "over70": 13,
+        "exactlyHalf": 0,
+        "avgProb": 0.5702798982188306
+      }
+    ],
+    "gate": {
+      "allN": 60046,
+      "allHit": 34142,
+      "publishedN": 51578,
+      "publishedHit": 30346
+    }
+  }
+}

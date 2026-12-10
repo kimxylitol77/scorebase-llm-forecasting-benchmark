@@ -1,0 +1,52 @@
+# 매주 scorebase.kr 공개 벤치마크를 받아 이 저장소 데이터를 갱신하고 허깅페이스 데이터셋에도 올리는 워크플로
+name: weekly-refresh
+
+on:
+  schedule:
+    # 매주 목요일 UTC 01:23 (한국 시간 10:23)
+    - cron: "23 1 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Export from scorebase.kr
+        env:
+          REPO_ID: ${{ vars.HF_DATASET_REPO || 'scorebase/llm-forecasting-benchmark' }}
+        run: |
+          # 시장 확률 열은 공개하지 않는다(배당 제공사 약관) — 고정
+          python3 -I scripts/export.py . --repo-id "$REPO_ID" --drop-market
+
+      - name: Commit to this repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md aggregates.json data/predictions.csv
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "Weekly refresh $(date -u +%F)"
+            git push
+          fi
+
+      - name: Upload to Hugging Face
+        if: ${{ vars.HF_DATASET_REPO != '' }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install --quiet "huggingface_hub>=0.30"
+          mkdir -p /tmp/hf/data
+          cp README.md aggregates.json /tmp/hf/
+          cp data/predictions.csv /tmp/hf/data/
+          python3 scripts/upload_hf.py /tmp/hf "${{ vars.HF_DATASET_REPO }}"
