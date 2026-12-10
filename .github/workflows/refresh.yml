@@ -57,7 +57,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_DATASET: ${{ vars.KAGGLE_DATASET }}
         run: |
-          pip install --quiet kaggle
+          pip install --quiet kaggle six  # kaggle 최신판이 six 를 의존성에 안 넣어 import 실패(2026-12-10)
           python3 -I scripts/make_kaggle.py . /tmp/kaggle "$KAGGLE_DATASET"
           # 이미 있으면 새 버전, 처음이면 공개 데이터셋으로 생성
           kaggle datasets version -p /tmp/kaggle -m "Weekly refresh $(date -u +%F)" \
