@@ -50,3 +50,15 @@ jobs:
           cp README.md aggregates.json /tmp/hf/
           cp data/predictions.csv /tmp/hf/data/
           python3 scripts/upload_hf.py /tmp/hf "${{ vars.HF_DATASET_REPO }}"
+
+      - name: Upload to Kaggle
+        if: ${{ vars.KAGGLE_DATASET != '' }}
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_DATASET: ${{ vars.KAGGLE_DATASET }}
+        run: |
+          pip install --quiet kaggle
+          python3 -I scripts/make_kaggle.py . /tmp/kaggle "$KAGGLE_DATASET"
+          # 이미 있으면 새 버전, 처음이면 공개 데이터셋으로 생성
+          kaggle datasets version -p /tmp/kaggle -m "Weekly refresh $(date -u +%F)" \
+            || kaggle datasets create -p /tmp/kaggle -u
