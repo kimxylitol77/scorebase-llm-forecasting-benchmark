@@ -73,8 +73,8 @@ def main(src, out, dataset_id):
         "description": body,
         "id": dataset_id,
         "licenses": [{"name": "CC-BY-4.0"}],
-        "keywords": ["sports", "baseball", "football", "basketball", "ice hockey",
-                     "artificial intelligence", "tabular"],
+        # 7개는 "max category limit" 로 생성 거부(2026-12-10) — 5개로
+        "keywords": ["sports", "baseball", "football", "artificial intelligence", "tabular"],
         "expectedUpdateFrequency": "weekly",
         "userSpecifiedSources": "Scorebase ([scorebase.kr/en/benchmark](https://www.scorebase.kr/en/benchmark))",
         "resources": [

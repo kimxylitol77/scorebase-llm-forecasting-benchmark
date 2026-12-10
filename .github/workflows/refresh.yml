@@ -62,3 +62,7 @@ jobs:
           # 이미 있으면 새 버전, 처음이면 공개 데이터셋으로 생성
           kaggle datasets version -p /tmp/kaggle -m "Weekly refresh $(date -u +%F)" \
             || kaggle datasets create -p /tmp/kaggle -u
+          # kaggle CLI 는 서버 오류에도 exit 0 으로 끝난다 — 상태를 직접 조회해 판정
+          status=$(kaggle datasets status "$KAGGLE_DATASET" 2>&1 || true)
+          echo "status: $status"
+          echo "$status" | grep -qiE "^(ready|pending|running)" || { echo "::error::Kaggle dataset not found after upload"; exit 1; }
