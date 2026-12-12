@@ -68,7 +68,22 @@ jobs:
           echo "$status" | grep -qiE "^(ready|pending|running)" || { echo "::error::Kaggle dataset not found after upload"; exit 1; }
           # 출처·갱신 주기·파일/열 설명·표지는 version 으로 반영되지 않는다 — 처리가 끝난 뒤 metadata --update 로 따로 올린다(2026-12-12)
           for i in $(seq 1 20); do kaggle datasets status "$KAGGLE_DATASET" 2>&1 | grep -qi "^ready" && break; sleep 15; done
-          kaggle datasets metadata "$KAGGLE_DATASET" --update -p /tmp/kaggle
+          # metadata --update 는 생성 때 받던 "CC-BY-4.0" 을 "invalid license" 로 거부한다(2026-12-12) —
+          # 서버에 지금 저장된 라이선스 표기를 내려받아 그대로 옮겨 담는다
+          kaggle datasets metadata "$KAGGLE_DATASET" -p /tmp/kaggle-current
+          python3 -I - <<'PY'
+          import json
+          cur = json.load(open("/tmp/kaggle-current/dataset-metadata.json"))
+          cur = cur.get("info", cur)
+          lic = cur.get("licenses")
+          print("license on Kaggle:", json.dumps(lic, ensure_ascii=False))
+          if lic:
+              m = json.load(open("/tmp/kaggle/dataset-metadata.json"))
+              m["licenses"] = [{"name": l.get("name")} for l in lic]
+              json.dump(m, open("/tmp/kaggle/dataset-metadata.json", "w"), ensure_ascii=False, indent=2)
+          PY
+          out=$(kaggle datasets metadata "$KAGGLE_DATASET" --update -p /tmp/kaggle 2>&1); echo "$out"
+          echo "$out" | grep -q "successfully updated" || { echo "::error::Kaggle metadata update failed"; exit 1; }
 
       - name: Run the Kaggle quickstart notebook
         if: ${{ vars.KAGGLE_DATASET != '' }}
