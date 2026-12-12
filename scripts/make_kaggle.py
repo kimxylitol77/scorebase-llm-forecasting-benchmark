@@ -1,8 +1,9 @@
 # export.py 결과(README.md·aggregates.json·data/predictions.csv)로 캐글 데이터셋 업로드 폴더를 만드는 스크립트 — 표준 라이브러리만 사용
 #
 # 사용법: python3 -I scripts/make_kaggle.py SRC_DIR OUT_DIR OWNER/SLUG
-# OUT_DIR 에 predictions.csv · aggregates.json · dataset-metadata.json 을 쓴다.
+# OUT_DIR 에 predictions.csv · aggregates.json · dataset-metadata.json (+ 표지 dataset-cover-image.png) 을 쓴다.
 # 그다음 `kaggle datasets create -p OUT_DIR -u` (처음) 또는 `kaggle datasets version -p OUT_DIR -m "..."`.
+# 출처·갱신 주기·표지는 version 으로는 안 들어가고 `kaggle datasets metadata OWNER/SLUG --update -p OUT_DIR` 로만 반영된다.
 
 import csv
 import json
@@ -46,6 +47,10 @@ def main(src, out, dataset_id):
 
     shutil.copyfile(csv_src, os.path.join(out, "predictions.csv"))
     shutil.copyfile(os.path.join(src, "aggregates.json"), os.path.join(out, "aggregates.json"))
+    # 표지 이미지 — 메타데이터 옆 dataset-cover-image.png 는 데이터 파일로 올라가지 않고 표지로만 쓰인다(metadata --update 때 반영)
+    cover = os.path.join(src, "assets", "kaggle-cover.png")
+    if os.path.exists(cover):
+        shutil.copyfile(cover, os.path.join(out, "dataset-cover-image.png"))
 
     # 설명 = README 본문(YAML 머리 제거) + 허깅페이스 예시를 캐글 노트북 예시로 교체
     readme = open(os.path.join(src, "README.md"), encoding="utf-8").read()

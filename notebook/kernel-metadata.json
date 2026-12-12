@@ -1,0 +1,13 @@
+{
+  "id": "scorebase/llm-forecasting-benchmark-quickstart",
+  "title": "LLM Forecasting Benchmark Quickstart",
+  "code_file": "benchmark-quickstart.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["scorebase/scorebase-llm-forecasting-benchmark"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

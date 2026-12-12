@@ -66,3 +66,16 @@ jobs:
           status=$(kaggle datasets status "$KAGGLE_DATASET" 2>&1 || true)
           echo "status: $status"
           echo "$status" | grep -qiE "^(ready|pending|running)" || { echo "::error::Kaggle dataset not found after upload"; exit 1; }
+          # 출처·갱신 주기·파일/열 설명·표지는 version 으로 반영되지 않는다 — 처리가 끝난 뒤 metadata --update 로 따로 올린다(2026-12-12)
+          for i in $(seq 1 20); do kaggle datasets status "$KAGGLE_DATASET" 2>&1 | grep -qi "^ready" && break; sleep 15; done
+          kaggle datasets metadata "$KAGGLE_DATASET" --update -p /tmp/kaggle
+
+      - name: Run the Kaggle quickstart notebook
+        if: ${{ vars.KAGGLE_DATASET != '' }}
+        # 노트북은 덤이다 — 실패해도 데이터 갱신을 막지 않는다
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          python3 -I notebook/build_notebook.py
+          kaggle kernels push -p notebook
