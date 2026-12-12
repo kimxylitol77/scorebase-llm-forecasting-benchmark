@@ -27,7 +27,7 @@ configs:
 # Scorebase LLM Forecasting Benchmark
 
 Pre-match forecasts from LLMs and a statistical model, each written **before the event started** and scored after it ended.
-60,186 scored forecasts on 3,860 events from 10 model labels, 2026-06-27 to 2026-12-10.
+60,361 scored forecasts on 3,873 events from 10 model labels, 2026-06-27 to 2026-12-11.
 
 Leagues include MLB, NPB, **KBO**, NHL, NBA, **KBL**, MLS, **K League 1/2**, the big five European football leagues, UEFA competitions, the World Cup and LoL esports.
 Korean leagues are rarely covered by public forecasting datasets; this one has several thousand KBO, KBL and K League forecasts.
@@ -43,15 +43,15 @@ Korean leagues are rarely covered by public forecasting datasets; this one has s
 
 | label in data | model | provider | status | 1X2 n | 1X2 accuracy (95% CI) | Brier | ECE |
 |---|---|---|---|---|---|---|---|
-| `scorebase` | Scorebase Model | Elo + Dixon-Coles + market blend | active | 3860 | 56.0% ± 1.6% | 0.241 | 0.030 |
-| `gpt-5.6` | GPT-5.6 Sol | OpenAI | active (replaced gpt-5.5 in the same seat) | 3343 | 54.2% ± 1.7% | 0.245 | 0.073 |
+| `scorebase` | Scorebase Model | Elo + Dixon-Coles + market blend | active | 3873 | 56.0% ± 1.6% | 0.241 | 0.029 |
+| `gpt-5.6` | GPT-5.6 Sol | OpenAI | active (replaced gpt-5.5 in the same seat) | 3356 | 54.2% ± 1.7% | 0.245 | 0.073 |
 | `gpt-5.5` | GPT-5.5 | OpenAI | retired | 393 | 55.2% ± 4.9% | 0.249 | 0.051 |
-| `claude-fable-5.1` | Claude Fable 5.1 | Anthropic | active since 2026-10-12 | 850 | 56.1% ± 3.3% | 0.235 | 0.033 |
+| `claude-fable-5.1` | Claude Fable 5.1 | Anthropic | active since 2026-10-12 | 863 | 56.1% ± 3.3% | 0.234 | 0.035 |
 | `claude` | Claude Haiku 4.5 | Anthropic | retired 2026-10-12 | 2585 | 53.7% ± 1.9% | 0.252 | 0.093 |
-| `grok-4.7` | Grok 4.7 | xAI | active since 2026-10-12 | 699 | 54.9% ± 3.7% | 0.242 | 0.062 |
+| `grok-4.7` | Grok 4.7 | xAI | active since 2026-10-12 | 712 | 55.1% ± 3.7% | 0.241 | 0.061 |
 | `grok` | Grok 4.1 Fast | xAI | retired 2026-10-12 | 2585 | 52.8% ± 1.9% | 0.246 | 0.053 |
 | `gemini` | Gemini 2.5 Flash | Google | active | 3214 | 53.8% ± 1.7% | 0.248 | 0.075 |
-| `kimi-k3` | Kimi K3 | Moonshot AI | active | 3174 | 54.2% ± 1.7% | 0.242 | 0.049 |
+| `kimi-k3` | Kimi K3 | Moonshot AI | active | 3187 | 54.2% ± 1.7% | 0.242 | 0.050 |
 | `qwen2.5-32b` | Qwen 2.5 32B | Alibaba (run locally) | retired | 2139 | 53.8% ± 2.1% | 0.266 | 0.152 |
 
 Labels are kept exactly as recorded. Retired labels keep their full history.
@@ -100,4 +100,4 @@ CC BY 4.0. Please attribute: *Scorebase LLM Forecasting Benchmark — https://ww
 ## 한국어 요약
 
 스코어베이스(scorebase.kr)가 경기 시작 전에 기록한 AI 모델들의 승부 예측과 실제 결과를 묶은 데이터입니다.
-KBO·KBL·K리그를 포함한 여러 리그의 예측 60,186건이며, 모든 예측은 킥오프 전에 작성됐습니다. 매주 자동으로 갱신됩니다.
+KBO·KBL·K리그를 포함한 여러 리그의 예측 60,361건이며, 모든 예측은 킥오프 전에 작성됐습니다. 매주 자동으로 갱신됩니다.
