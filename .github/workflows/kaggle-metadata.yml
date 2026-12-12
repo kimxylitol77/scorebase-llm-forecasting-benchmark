@@ -1,0 +1,21 @@
+# 새 버전 없이 캐글 메타데이터(출처·갱신 주기·파일/열 설명·표지)만 다시 반영하는 수동 워크플로
+name: kaggle-metadata
+on:
+  workflow_dispatch:
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    if: ${{ vars.KAGGLE_DATASET != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update Kaggle metadata
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_DATASET: ${{ vars.KAGGLE_DATASET }}
+        run: |
+          pip install --quiet kaggle six
+          python3 -I scripts/make_kaggle.py . /tmp/kaggle "$KAGGLE_DATASET"
+          bash scripts/kaggle_metadata.sh /tmp/kaggle "$KAGGLE_DATASET"
